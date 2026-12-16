@@ -389,18 +389,18 @@ function normHours(v){
   if(/휴무/.test(v)) return '휴무';
   return v.split(',').map(seg=>{
     seg = seg.trim();
-    seg = seg.replace(/오전\s*(\d{1,2}):(\d{2})/g, (m,h,mi)=> pad2(Number(h)%12)+':'+mi);
-    seg = seg.replace(/오후\s*(\d{1,2}):(\d{2})/g, (m,h,mi)=> pad2(Number(h)===12?12:Number(h)+12)+':'+mi);
-    seg = seg.replace(/오전\s*(\d{1,2})\s*(?=~|–|$)/g, (m,h)=> pad2(Number(h)%12)+':00');
-    seg = seg.replace(/오후\s*(\d{1,2})\s*(?=~|–|$)/g, (m,h)=> pad2(Number(h)===12?12:Number(h)+12)+':00');
+    seg = seg.replace(/오전\s*(\d{1,2}):(\d{2})/g, (m,h,mi)=> '@'+pad2(Number(h)%12)+':'+mi);
+    seg = seg.replace(/오후\s*(\d{1,2}):(\d{2})/g, (m,h,mi)=> {let hh=Number(h); hh = hh===12?12:hh+12; return '@'+pad2(hh%24)+':'+mi;});
     seg = seg.replace(/(^|[\s,–~])(\d):(\d{2})/g, (m,p,h,mi)=> p+pad2(h)+':'+mi);
     seg = seg.replace(/\s*~\s*/g,'–');
-    seg = seg.replace(/(\d{2}):(\d{2})\s*–\s*(\d{2}):(\d{2})/g, (m,h1,m1,h2,m2)=>{
-      let a=Number(h1)*60+Number(m1), b=Number(h2)*60+Number(m2);
-      if(b < a && b + 12*60 <= 24*60) { const nh=Number(h2)+12; if(nh<24) return h1+':'+m1+'–'+pad2(nh)+':'+m2; }
-      return m;
+    // 표시가 없는 종료 시각이 시작보다 이르면 오후로 보정
+    seg = seg.replace(/(\d{2}):(\d{2})\s*–\s*(@?)(\d{2}):(\d{2})/g, (m,h1,m1,mark,h2,m2)=>{
+      const a = Number(h1)*60+Number(m1), b = Number(h2)*60+Number(m2);
+      if(b < a && !mark && Number(h2)+12 < 24) return h1+':'+m1+'–'+pad2(Number(h2)+12)+':'+m2;
+      if(b < a && mark) return h1+':'+m1+'–@익일 '+h2+':'+m2;
+      return h1+':'+m1+'–'+(mark||'')+h2+':'+m2;
     });
-    return seg;
+    return seg.replace(/@/g,'');
   }).join(', ');
 }
 const ORDER = ['월','화','수','목','금','토','일'];
