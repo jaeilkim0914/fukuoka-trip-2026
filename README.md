@@ -35,9 +35,10 @@
 ## 파일
 
 ```
-index.html      앱 전체(스타일·데이터·스크립트 포함)
-photos/{key}/   장소별 사진 2~3장 (800px, JPEG)
-data.json       앱에 들어간 데이터 원본(수정·검증용)
+index.html            앱 전체(스타일·데이터·스크립트 포함) — 이 파일만 배포하면 됩니다
+photos/{key}/         장소별 사진 2~3장 (800px, JPEG)
+data.json             앱에 들어간 데이터 원본(수정·검증용)
+index.template.html   빌드 원본(__DATA__ 자리에 data.json을 넣어 index.html 생성)
 ```
 
 ## 배포
