@@ -1619,6 +1619,7 @@ renderDayTabs(); renderDay(); renderBook(); paintProgress();
 renderPlaceList('#coffeelist', DATA.coffee, DATA.days[0].date);
 renderPlaceList('#shoplist', DATA.shopping, DATA.days[0].date);
 renderTips(); renderBudget(); renderPacking();
+persist();   /* 레거시 상태(origin:'hotel' 등)를 정리하고 기본값을 저장 */
 
 /* 공유 링크로 들어온 경우 */
 (function(){
