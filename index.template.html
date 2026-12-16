@@ -1049,10 +1049,12 @@ const TRANSIT_STATIONS = [
   {name:'아카사카역', lat:33.5780, lng:130.4010},
   {name:'유후인역', lat:33.26267, lng:131.35510},
   {name:'벳푸역', lat:33.27970, lng:131.50026},
+  {name:'명반온천(유노하나)', lat:33.31963, lng:131.45380},
+  {name:'니시테츠 다자이후역', lat:33.51940, lng:130.53170},
   {name:'후쿠오카공항역(국내선)', lat:33.5855, lng:130.4400}
 ];
-const YUFUIN_KEYS = ['yufuin_stn','koharu','yunotsubo','korokke','bspeak','floral','kinrin','caravan'];
-const BEPPU_KEYS = ['umijigoku','kamado','kannawa','beppu_stn'];
+const YUFUIN_KEYS = ['yufuin_stn','koharu','yunotsubo','korokke','bspeak','floral','kinrin','caravan','yufudake'];
+const BEPPU_KEYS = ['umijigoku','kamado','kannawa','beppu_stn','yunohana'];
 
 function previewPlaceFor(pk){
   const h = DATA.trip.hotelPlace || 'tokyustay';
@@ -1156,6 +1158,10 @@ function transitTipsFor(pk){
   if(BEPPU_KEYS.indexOf(pk)>-1){
     const t = findTip(/유후인|벳푸/);
     return t ? {t:t.t, body:t.body.slice(1,4), src:t.src} : null;
+  }
+  if(pk==='dazaifu'){
+    const t = findTip(/Day 2 버스투어/);
+    return t ? {t:t.t, body:[t.body[2], t.body[3]], src:t.src} : null;
   }
   if(pk==='airport'){
     const t = findTip(/공항/);
